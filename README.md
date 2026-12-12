@@ -1,8 +1,10 @@
 # WebMarket Mobile — TD-TP 5 (WAMD)
 
-**Student:** Nefissi Mohamed Youcef
-**Course:** ENSTA — SS/IA, Module WAMD, TD-TP 5 (Mobile application)
-**Android package:** `com.ensta.webmarket`
+- **Student:** Nefissi Mohamed Youcef
+- **Course:** ENSTA — SS/IA, Module WAMD, TD-TP 5 (Mobile application)
+- **App:** WebMarket Mobile (Expo / React Native, JavaScript)
+- **Android package:** `com.ensta.webmarket`
+- **Installable APK:** [webmarket-mobile-1.0.0.apk](https://github.com/youyounefissi16-lang/mobileapp/releases/download/v1.0.0/webmarket-mobile-1.0.0.apk)
 
 ## Application description
 
@@ -52,6 +54,18 @@ running the app against the local backend.
 - **Configurable API server** — the base URL auto-detects (Expo Go LAN IP, emulator
   `10.0.2.2`, or `EXPO_PUBLIC_API_URL`) and can be changed at runtime in
   Account → API server, which is how the release APK is pointed at a PC or hosted backend.
+
+### Screens implemented
+
+| Screen | Route (`mobile/src/app/`) | Notes |
+|---|---|---|
+| Products (catalog) | `(tabs)/index.jsx` | search, category filter, pull-to-refresh |
+| Product details | `product/[id].jsx` | add to cart, edit/delete when signed in |
+| Cart | `(tabs)/cart.jsx` | quantities, delivery, persisted |
+| Account | `(tabs)/account.jsx` | session, API server settings, seller tools |
+| Login | `login.jsx` | JWT login |
+| Register | `register.jsx` | creates account + JWT |
+| Product form | `product-form.jsx` | create/edit with validation |
 
 ## Technologies used
 
@@ -156,6 +170,19 @@ cd android
 `android.usesCleartextTraffic` is enabled via `expo-build-properties` because the
 lab backend serves plain HTTP on the local network — fine for the emulator/LAN lab
 setup, not for production deployments.
+
+### Environment variables
+
+| File | Variable | Purpose |
+|---|---|---|
+| `backend/.env` | `PORT` | API port (default `3000`) |
+| `backend/.env` | `MONGO_URI` | MongoDB connection string (`mongodb://127.0.0.1:27017/webmarket`) |
+| `backend/.env` | `JWT_SECRET` | Secret used to sign/verify JWTs |
+| `backend/.env` | `CLIENT_ORIGIN` | Allowed CORS origin |
+| `mobile/.env` (optional) | `EXPO_PUBLIC_API_URL` | Backend base URL; otherwise auto-detected |
+
+Both `.env` files are git-ignored; `backend/.env.example` and `mobile/.env.example`
+document the expected values.
 
 ### Quality checks
 
